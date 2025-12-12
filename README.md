@@ -1,3 +1,97 @@
+# Sabores del Aburrá - Backend
+
+> API REST simple para gestionar productos (ejemplo educativo).
+
+## Descripción
+
+Este proyecto es el backend de una API de ejemplo llamada "Sabores del Aburrá". Está construido con Node.js y Express y provee endpoints para autenticación (registro y login) y operaciones CRUD sobre productos. Incluye un mecanismo de seeding que popula la base de datos automáticamente al iniciar el servidor.
+
+## Características
+
+- Endpoints de autenticación: registro y login.
+- CRUD completo para productos (crear, listar, obtener por id, actualizar, eliminar).
+- Seeding automático de la base de datos al iniciar el servidor.
+- Estructura modular: rutas, modelos y middleware separados.
+
+## Requisitos
+
+- Node.js (v14+ recomendado)
+- npm
+
+## Instalación
+
+1. Clonar el repositorio.
+2. Instalar dependencias:
+
+```bash
+npm install
+```
+
+3. Iniciar el servidor:
+
+```bash
+node server.js
+# o
+npm start
+```
+
+El servidor escuchará en `PORT` (por defecto `3000`).
+
+## Seeding
+
+El proyecto incluye `seed.js` y el servidor ejecuta el seeding automáticamente al arrancar (ver `server.js`). Si prefieres ejecutar el seeding manualmente:
+
+```bash
+node seed.js
+```
+
+## Endpoints principales
+
+Los endpoints están montados bajo `/api`.
+
+- Autenticación (`/api/auth`):
+  - `POST /api/auth/register` — Registrar nuevo usuario.
+  - `POST /api/auth/login` — Iniciar sesión.
+
+- Productos (`/api/products`):
+  - `POST /api/products` — Crear un producto.
+  - `GET /api/products` — Listar todos los productos.
+  - `GET /api/products/:id` — Obtener producto por id.
+  - `PUT /api/products/:id` — Actualizar producto.
+  - `DELETE /api/products/:id` — Eliminar producto.
+
+Ejemplo de uso (curl):
+
+```bash
+curl http://localhost:3000/api/products
+```
+
+## Estructura del proyecto
+
+- `server.js` — Punto de entrada del servidor.
+- `routes/` — Rutas de `auth` y `products`.
+- `models/` — Modelos `User` y `Product`.
+- `middleware/` — Middlewares (p.ej. autenticación).
+- `utils/db.js` — Conexión a la base de datos.
+- `seed.js` — Script para poblar datos iniciales.
+
+## Variables de entorno
+
+- `PORT` — Puerto en el que corre la API (opcional).
+
+Si tu proyecto necesita configuración adicional para la base de datos, añade las variables necesarias en un `.env` y ajusta `utils/db.js`.
+
+## Contribuciones
+
+Pull requests bienvenidos. Abrir issues si encuentras bugs o tienes sugerencias.
+
+## Licencia
+
+Indica aquí la licencia del proyecto (por ejemplo MIT) si corresponde.
+
+---
+
+Archivo creado: [README.md](README.md)
 # T-Shirt Backend API
 
 A Node.js/Express backend API with user authentication and CRUD operations for t-shirt management. Uses an in-memory database for data storage.
@@ -19,10 +113,10 @@ A Node.js/Express backend API with user authentication and CRUD operations for t
 ├── package.json           # Project dependencies
 ├── models/
 │   ├── User.js           # User model with auth methods
-│   └── Tshirt.js         # T-shirt model with CRUD methods
+│   └── Product.js         # T-shirt model with CRUD methods
 ├── routes/
 │   ├── auth.js           # Authentication routes
-│   └── tshirts.js        # T-shirt CRUD routes
+│   └── products.js        # T-shirt CRUD routes
 ├── middleware/
 │   └── auth.js           # JWT authentication middleware
 └── utils/
@@ -64,7 +158,7 @@ npm run start:seed
 
 This will create:
 - An admin user with credentials:
-  - Email: `admin@tshirt.com`
+  - Email: `admin@product.com`
   - Password: `admin123`
 - 12 sample t-shirts with various styles and colors
 
@@ -131,7 +225,7 @@ Authorization: Bearer YOUR_JWT_TOKEN
 
 #### Create a t-shirt
 ```
-POST /api/tshirts
+POST /api/products
 Authorization: Bearer YOUR_JWT_TOKEN
 Content-Type: application/json
 
@@ -147,7 +241,7 @@ Response:
 ```json
 {
   "message": "T-shirt created successfully",
-  "tshirt": {
+  "product": {
     "id": 1,
     "name": "Classic White Tee",
     "description": "A comfortable white cotton t-shirt",
@@ -160,7 +254,7 @@ Response:
 
 #### Get all t-shirts
 ```
-GET /api/tshirts
+GET /api/products
 Authorization: Bearer YOUR_JWT_TOKEN
 ```
 
@@ -168,7 +262,7 @@ Response:
 ```json
 {
   "count": 2,
-  "tshirts": [
+  "products": [
     {
       "id": 1,
       "name": "Classic White Tee",
@@ -183,14 +277,14 @@ Response:
 
 #### Get a specific t-shirt
 ```
-GET /api/tshirts/:id
+GET /api/products/:id
 Authorization: Bearer YOUR_JWT_TOKEN
 ```
 
 Response:
 ```json
 {
-  "tshirt": {
+  "product": {
     "id": 1,
     "name": "Classic White Tee",
     "description": "A comfortable white cotton t-shirt",
@@ -203,7 +297,7 @@ Response:
 
 #### Update a t-shirt
 ```
-PUT /api/tshirts/:id
+PUT /api/products/:id
 Authorization: Bearer YOUR_JWT_TOKEN
 Content-Type: application/json
 
@@ -217,7 +311,7 @@ Response:
 ```json
 {
   "message": "T-shirt updated successfully",
-  "tshirt": {
+  "product": {
     "id": 1,
     "name": "Updated White Tee",
     "description": "A comfortable white cotton t-shirt",
@@ -231,7 +325,7 @@ Response:
 
 #### Delete a t-shirt
 ```
-DELETE /api/tshirts/:id
+DELETE /api/products/:id
 Authorization: Bearer YOUR_JWT_TOKEN
 ```
 
@@ -260,7 +354,7 @@ curl -X POST http://localhost:3000/api/auth/login \
 
 3. Create a t-shirt (replace TOKEN with your actual token):
 ```bash
-curl -X POST http://localhost:3000/api/tshirts \
+curl -X POST http://localhost:3000/api/products \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer TOKEN" \
   -d '{"name":"Cool Tee","description":"A very cool t-shirt","price":29.99,"imageUrl":"https://example.com/tee.jpg"}'
@@ -268,7 +362,7 @@ curl -X POST http://localhost:3000/api/tshirts \
 
 4. Get all t-shirts:
 ```bash
-curl -X GET http://localhost:3000/api/tshirts \
+curl -X GET http://localhost:3000/api/products \
   -H "Authorization: Bearer TOKEN"
 ```
 

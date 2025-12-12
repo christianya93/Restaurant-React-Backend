@@ -1,9 +1,9 @@
 class InMemoryDB {
   constructor() {
     this.users = [];
-    this.tshirts = [];
+    this.products = [];
     this.userIdCounter = 1;
-    this.tshirtIdCounter = 1;
+    this.productIdCounter = 1;
   }
 
   addUser(user) {
@@ -25,42 +25,42 @@ class InMemoryDB {
     return this.users.find((user) => user.id === id);
   }
 
-  addTshirt(tshirt) {
-    const newTshirt = {
-      id: this.tshirtIdCounter++,
-      ...tshirt,
+  addProduct(product) {
+    const newProduct = {
+      id: this.productIdCounter++,
+      ...product,
       createdAt: new Date(),
     };
-    this.tshirts.push(newTshirt);
-    return newTshirt;
+    this.products.push(newProduct);
+    return newProduct;
   }
 
-  getAllTshirts() {
-    return this.tshirts;
+  getAllProducts() {
+    return this.products;
   }
 
-  getTshirtById(id) {
-    return this.tshirts.find((tshirt) => tshirt.id === id);
+  getProductById(id) {
+    return this.products.find((product) => product.id === id);
   }
 
-  updateTshirt(id, updates) {
-    const index = this.tshirts.findIndex((tshirt) => tshirt.id === id);
+  updateProduct(id, updates) {
+    const index = this.products.findIndex((product) => product.id === id);
     if (index === -1) return null;
 
-    this.tshirts[index] = {
-      ...this.tshirts[index],
+    this.products[index] = {
+      ...this.products[index],
       ...updates,
       id,
       updatedAt: new Date(),
     };
-    return this.tshirts[index];
+    return this.products[index];
   }
 
-  deleteTshirt(id) {
-    const index = this.tshirts.findIndex((tshirt) => tshirt.id === id);
+  deleteProduct(id) {
+    const index = this.products.findIndex((product) => product.id === id);
     if (index === -1) return false;
 
-    this.tshirts.splice(index, 1);
+    this.products.splice(index, 1);
     return true;
   }
 }

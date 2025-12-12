@@ -1,7 +1,7 @@
 {
-  "name": "tshirt-backend",
+  "name": "sabores-del-aburra-backend",
   "version": "1.0.0",
-  "description": "Backend API for t-shirt management with user authentication",
+  "description": "Backend API for  product management with user authentication",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -12,7 +12,7 @@
   "keywords": [
     "express",
     "api",
-    "tshirt",
+    "product",
     "authentication"
   ],
   "author": "",
@@ -20,7 +20,8 @@
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
-    "express": "^4.18.2",
+    "dotenv": "^17.2.3",
+    "express": "^4.22.1",
     "jsonwebtoken": "^9.0.2"
   }
 }

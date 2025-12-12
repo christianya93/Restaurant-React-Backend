@@ -1,7 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const authRoutes = require('./routes/auth');
-const tshirtRoutes = require('./routes/tshirts');
+const productRoutes = require('./routes/products');
 const seedDatabase = require('./seed');
 
 const app = express();
@@ -12,26 +12,26 @@ app.use(express.json());
 
 app.get('/', (req, res) => {
   res.json({
-    message: 'T-Shirt API Server',
+    message: 'Product API Server',
     version: '1.0.0',
     endpoints: {
       auth: {
         register: 'POST /api/auth/register',
         login: 'POST /api/auth/login',
       },
-      tshirts: {
-        create: 'POST /api/tshirts',
-        getAll: 'GET /api/tshirts',
-        getById: 'GET /api/tshirts/:id',
-        update: 'PUT /api/tshirts/:id',
-        delete: 'DELETE /api/tshirts/:id',
+      products: {
+        create: 'POST /api/products',
+        getAll: 'GET /api/products',
+        getById: 'GET /api/products/:id',
+        update: 'PUT /api/products/:id',
+        delete: 'DELETE /api/products/:id',
       },
     },
   });
 });
 
 app.use('/api/auth', authRoutes);
-app.use('/api/tshirts', tshirtRoutes);
+app.use('/api/products', productRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });
@@ -46,9 +46,8 @@ app.listen(PORT, async () => {
   console.log(`Server is running on port ${PORT}`);
   console.log(`API documentation available at http://localhost:${PORT}`);
 
-  if (process.env.SEED === 'true') {
-    console.log('\n--- Seeding database ---');
-    await seedDatabase();
-    console.log('--- Seeding complete ---\n');
-  }
+  // Seeding automático SIEMPRE
+  console.log('\n--- Seeding database ---');
+  await seedDatabase();
+  console.log('--- Seeding complete ---\n');
 });
